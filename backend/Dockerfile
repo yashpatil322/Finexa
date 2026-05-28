@@ -1,21 +1,6 @@
-FROM python:3.12-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
+FROM python:3.10
 WORKDIR /app
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends build-essential libpq-dev \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY requirements.txt .
-
-RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r requirements.txt
-
+RUN pip install -r requirements.txt
 COPY . .
-
-EXPOSE 8000
-
-CMD ["sh", "-c", "test -f manage.py || (echo 'manage.py not found in /app. Add the Django project root before deploying.' >&2; exit 1); gunicorn core.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers ${WEB_CONCURRENCY:-2}"]
+CMD python manage.py runserver 0.0.0.0:8080
