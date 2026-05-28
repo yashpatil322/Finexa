@@ -199,7 +199,19 @@ python manage.py runserver
 
 ### Render + Docker
 
-The backend is set up to deploy from [`backend/Dockerfile`](backend/Dockerfile) using Render's Docker runtime, with the service definition in [`render.yaml`](render.yaml).
+Render's default Dockerfile path is now satisfied by the repository-root [`Dockerfile`](Dockerfile), while the backend-scoped [`backend/Dockerfile`](backend/Dockerfile) remains available if you want to point Render directly at `backend/`.
+
+If you keep the Render UI defaults, set:
+
+- Dockerfile Path: `./Dockerfile`
+- Docker Build Context Directory: `.`
+- Root Directory: leave blank
+
+If you prefer to target the backend folder directly, set:
+
+- Root Directory: `backend`
+- Dockerfile Path: `backend/Dockerfile`
+- Docker Build Context Directory: `backend`
 
 Before the image can actually start, the Django project root must exist inside `backend/` with at least `manage.py` and `core/wsgi.py`. In this checkout those entrypoints are not present yet, so the container will fail fast with a clear error until the Django project files are added.
 
