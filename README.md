@@ -239,4 +239,4 @@ python manage.py runserver
 
 ---
 
-*Built with ❤️ by Team Elite FINON*
+*Built with ❤️ by Team Logic Legion for GDG*
