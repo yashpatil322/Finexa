@@ -2,7 +2,7 @@ import urllib.request, json
 
 req = urllib.request.Request(
     'https://openrouter.ai/api/v1/models',
-    headers={'Authorization': 'Bearer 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'}
+    headers={'Authorization': 'your_api_key_here'}
 )
 data = json.loads(urllib.request.urlopen(req).read())
 free = sorted([m['id'] for m in data['data'] if ':free' in m['id']])
