@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: finexa-backend
+    env: docker
+    rootDir: backend
+    plan: starter
+    autoDeploy: true

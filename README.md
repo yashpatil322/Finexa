@@ -197,6 +197,19 @@ pip install -r requirements.txt
 python manage.py runserver
 ```
 
+### Render + Docker
+
+The backend is set up to deploy from [`backend/Dockerfile`](backend/Dockerfile) using Render's Docker runtime, with the service definition in [`render.yaml`](render.yaml).
+
+Before the image can actually start, the Django project root must exist inside `backend/` with at least `manage.py` and `core/wsgi.py`. In this checkout those entrypoints are not present yet, so the container will fail fast with a clear error until the Django project files are added.
+
+Recommended Render env vars:
+
+- `SECRET_KEY`
+- `DEBUG=False`
+- `ALLOWED_HOSTS=your-service.onrender.com`
+- `DATABASE_URL` if you switch from SQLite to PostgreSQL
+
 ---
 
 ## 🛠️ Tech Stack
